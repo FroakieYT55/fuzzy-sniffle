@@ -1,13 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Cíclope: Último Bastión (Edición Planeta)</title>
-    <!-- Tailwind CSS para UI limpia y responsiva -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: estilo cómic/sci-fi -->
     <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
     <style>
         * {
@@ -43,7 +40,6 @@
             height: 100%;
             cursor: crosshair;
         }
-        /* Efecto de viñeta cómic */
         .vignette {
             position: absolute;
             inset: 0;
@@ -51,7 +47,6 @@
             background: radial-gradient(circle, transparent 58%, rgba(0,0,0,0.8) 100%);
             z-index: 5;
         }
-        /* Flash carmesí cuando se quita el visor */
         #unleashFlash {
             position: absolute;
             inset: 0;
@@ -61,7 +56,6 @@
             transition: opacity 0.15s ease;
             z-index: 6;
         }
-        /* Botones estilizados */
         .btn-comic {
             background: linear-gradient(135deg, #e11d48, #9f1239);
             border: 3px solid #fda4af;
@@ -76,7 +70,6 @@
             transform: scale(0.95) translate(2px, 2px);
             box-shadow: 0 0 10px rgba(225, 29, 72, 0.5), 2px 2px 0px #000;
         }
-        /* Botón especial Quitar Visor */
         .btn-visor {
             background: linear-gradient(135deg, #dc2626, #7f1d1d);
             border: 2px solid #fca5a5;
@@ -97,7 +90,6 @@
             0%, 100% { box-shadow: 0 0 15px rgba(255,0,60,0.6), 0 0 30px rgba(255,0,60,0.3); transform: scale(1); }
             50% { box-shadow: 0 0 25px rgba(255,0,60,0.95), 0 0 45px rgba(255,77,109,0.6); transform: scale(1.03); }
         }
-        /* Controles táctiles */
         .touch-btn {
             background: rgba(255, 255, 255, 0.12);
             border: 2px solid rgba(255, 255, 255, 0.3);
@@ -115,7 +107,6 @@
             background: rgba(225, 29, 72, 0.45);
             border-color: #fda4af;
         }
-        /* Slider de frecuencia del rayo */
         input[type=range].freq-slider {
             -webkit-appearance: none;
             appearance: none;
@@ -148,16 +139,12 @@
 <body>
 
 <div id="game-container">
-    <!-- Canvas principal del juego -->
     <canvas id="gameCanvas"></canvas>
-
-    <!-- Viñeta oscura y flash de Quitar Visor -->
     <div class="vignette"></div>
     <div id="unleashFlash"></div>
 
     <!-- HUD Superior -->
     <div id="hud" class="absolute top-0 left-0 right-0 p-2.5 sm:p-4 flex flex-wrap justify-between items-start gap-2.5 z-10 pointer-events-none hidden">
-        <!-- Barra de Despegue e Integridad de la Nave -->
         <div class="w-[48%] sm:w-64 bg-black/75 border-2 border-cyan-400/70 rounded-lg p-2 shadow-[0_0_15px_rgba(34,211,238,0.25)]">
             <div class="flex justify-between text-[11px] sm:text-xs font-bold text-cyan-300 mb-0.5">
                 <span>DESPEGUE</span>
@@ -175,7 +162,6 @@
             </div>
         </div>
 
-        <!-- Centro: Puntuación + Frecuencia del Rayo -->
         <div class="flex flex-col items-center gap-2 pointer-events-auto order-3 sm:order-2 w-full sm:w-auto">
             <div class="flex gap-4 bg-black/75 border-2 border-rose-500/60 rounded-lg px-4 py-1.5 shadow-[0_0_15px_rgba(225,29,72,0.25)]">
                 <div class="text-center">
@@ -189,7 +175,6 @@
                 </div>
             </div>
 
-            <!-- Control de Frecuencia / Grosor del Rayo -->
             <div class="flex items-center gap-2 bg-black/80 border border-rose-400/60 rounded-lg px-3 py-1.5 shadow-lg">
                 <button id="freqDownBtn" class="w-6 h-6 rounded bg-rose-950 border border-rose-500 text-rose-200 font-bold text-xs hover:bg-rose-800 cursor-pointer">-</button>
                 <div class="flex flex-col items-center">
@@ -202,7 +187,6 @@
             </div>
         </div>
 
-        <!-- Derecha: Calor del Visor y Botón Quitar Visor -->
         <div class="w-[48%] sm:w-56 flex flex-col gap-2 pointer-events-auto order-2 sm:order-3">
             <div class="bg-black/75 border-2 border-red-500/70 rounded-lg p-2 shadow-[0_0_15px_rgba(239,68,68,0.25)]">
                 <div class="flex justify-between text-[10px] sm:text-xs font-bold text-red-400 mb-0.5">
@@ -214,7 +198,6 @@
                 </div>
             </div>
 
-            <!-- Botón Quitar Lentes / Visor -->
             <button id="visorBtn" class="btn-visor ready w-full py-1.5 px-3 rounded-lg text-xs sm:text-sm font-bold text-white uppercase tracking-wider cursor-pointer">
                 <span id="visorBtnText">QUITAR VISOR (F)</span>
                 <div class="w-full h-1 bg-black/50 rounded overflow-hidden mt-1">
@@ -224,7 +207,7 @@
         </div>
     </div>
 
-    <!-- Controles Táctiles (pantallas pequeñas) -->
+    <!-- Controles Táctiles -->
     <div id="mobileControls" class="absolute bottom-4 left-4 right-4 flex justify-between items-center z-20 pointer-events-none hidden md:hidden">
         <div class="flex gap-3 pointer-events-auto">
             <button id="btnLeft" class="touch-btn w-14 h-14" aria-label="Mover Izquierda">◀</button>
@@ -271,7 +254,7 @@
         </button>
     </div>
 
-    <!-- Pantalla Final (Victoria o Derrota) -->
+    <!-- Pantalla Final -->
     <div id="endScreen" class="absolute inset-0 flex flex-col items-center justify-center bg-black/85 backdrop-blur-md z-40 p-6 text-center hidden">
         <div id="endSubtitle" class="text-sm sm:text-base font-bold tracking-widest uppercase text-cyan-400 mb-2">
             MISIÓN CUMPLIDA
@@ -302,12 +285,6 @@
 </div>
 
 <script>
-/**
- * ============================================================================
- * SISTEMA DE AUDIO SINTETIZADO (Web Audio API)
- * Incluye zumbido modulable por frecuencia del rayo y rugido al quitar visor.
- * ============================================================================
- */
 class SoundEngine {
     constructor() {
         this.ctx = null;
@@ -320,124 +297,148 @@ class SoundEngine {
     }
 
     init() {
-        if (!this.ctx) {
-            const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            this.ctx = new AudioCtx();
-        }
-        if (this.ctx.state === 'suspended') {
-            this.ctx.resume();
-        }
+        try {
+            if (!this.ctx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                this.ctx = new AudioCtx();
+            }
+            if (this.ctx.state === 'suspended') {
+                this.ctx.resume();
+            }
+        } catch (e) {}
     }
 
     startBeam(level = 2, unleash = false) {
         if (!this.ctx) return;
-        const baseFreq = unleash ? 68 : (145 - level * 18); // Más grueso = más grave
-        const filterFreq = unleash ? 1200 : (480 + level * 140);
-        const vol = unleash ? 0.28 : (0.10 + level * 0.025);
+        try {
+            const baseFreq = unleash ? 68 : (145 - level * 18);
+            const filterFreq = unleash ? 1200 : (480 + level * 140);
+            const vol = unleash ? 0.25 : (0.09 + level * 0.02);
 
-        if (this.isBeaming) {
-            // Actualizar tono en tiempo real si cambió la frecuencia o modo unleash
-            const now = this.ctx.currentTime;
-            if (this.beamOsc) this.beamOsc.frequency.setTargetAtTime(baseFreq, now, 0.05);
-            if (this.subOsc) this.subOsc.frequency.setTargetAtTime(baseFreq / 2, now, 0.05);
-            if (this.beamFilter) this.beamFilter.frequency.setTargetAtTime(filterFreq, now, 0.05);
-            if (this.beamGain) this.beamGain.gain.setTargetAtTime(vol, now, 0.05);
+            if (this.isBeaming) {
+                const now = this.ctx.currentTime;
+                if (this.beamOsc) this.beamOsc.frequency.setTargetAtTime(baseFreq, now, 0.05);
+                if (this.subOsc) this.subOsc.frequency.setTargetAtTime(baseFreq / 2, now, 0.05);
+                if (this.beamFilter) this.beamFilter.frequency.setTargetAtTime(filterFreq, now, 0.05);
+                if (this.beamGain) this.beamGain.gain.setTargetAtTime(vol, now, 0.05);
+                this.isUnleashed = unleash;
+                return;
+            }
+
+            this.isBeaming = true;
             this.isUnleashed = unleash;
-            return;
-        }
 
-        this.isBeaming = true;
-        this.isUnleashed = unleash;
+            this.beamOsc = this.ctx.createOscillator();
+            this.subOsc = this.ctx.createOscillator();
+            this.beamFilter = this.ctx.createBiquadFilter();
+            this.beamGain = this.ctx.createGain();
 
-        this.beamOsc = this.ctx.createOscillator();
-        this.subOsc = this.ctx.createOscillator();
-        this.beamFilter = this.ctx.createBiquadFilter();
-        this.beamGain = this.ctx.createGain();
+            this.beamOsc.type = 'sawtooth';
+            this.beamOsc.frequency.setValueAtTime(baseFreq, this.ctx.currentTime);
+            this.subOsc.type = 'square';
+            this.subOsc.frequency.setValueAtTime(baseFreq / 2, this.ctx.currentTime);
 
-        this.beamOsc.type = 'sawtooth';
-        this.beamOsc.frequency.setValueAtTime(baseFreq, this.ctx.currentTime);
-        this.subOsc.type = 'square';
-        this.subOsc.frequency.setValueAtTime(baseFreq / 2, this.ctx.currentTime);
+            this.beamFilter.type = 'bandpass';
+            this.beamFilter.frequency.setValueAtTime(filterFreq, this.ctx.currentTime);
+            this.beamFilter.Q.setValueAtTime(unleash ? 1.5 : 2.5, this.ctx.currentTime);
 
-        this.beamFilter.type = 'bandpass';
-        this.beamFilter.frequency.setValueAtTime(filterFreq, this.ctx.currentTime);
-        this.beamFilter.Q.setValueAtTime(unleash ? 1.5 : 2.5, this.ctx.currentTime);
+            this.beamGain.gain.setValueAtTime(0.01, this.ctx.currentTime);
+            this.beamGain.gain.exponentialRampToValueAtTime(vol, this.ctx.currentTime + 0.05);
 
-        this.beamGain.gain.setValueAtTime(0.01, this.ctx.currentTime);
-        this.beamGain.gain.exponentialRampToValueAtTime(vol, this.ctx.currentTime + 0.05);
+            this.beamOsc.connect(this.beamFilter);
+            this.subOsc.connect(this.beamFilter);
+            this.beamFilter.connect(this.beamGain);
+            this.beamGain.connect(this.ctx.destination);
 
-        this.beamOsc.connect(this.beamFilter);
-        this.subOsc.connect(this.beamFilter);
-        this.beamFilter.connect(this.beamGain);
-        this.beamGain.connect(this.ctx.destination);
-
-        this.beamOsc.start();
-        this.subOsc.start();
+            this.beamOsc.start();
+            this.subOsc.start();
+        } catch (e) {}
     }
 
     stopBeam() {
         if (!this.isBeaming || !this.ctx) return;
         this.isBeaming = false;
         this.isUnleashed = false;
-        const now = this.ctx.currentTime;
-        if (this.beamGain) {
-            this.beamGain.gain.cancelScheduledValues(now);
-            this.beamGain.gain.setValueAtTime(Math.max(0.001, this.beamGain.gain.value), now);
-            this.beamGain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
-        }
-        const osc1 = this.beamOsc;
-        const osc2 = this.subOsc;
-        setTimeout(() => {
-            try {
-                if (osc1) osc1.stop();
-                if (osc2) osc2.stop();
-            } catch (e) {}
-        }, 110);
+        try {
+            const now = this.ctx.currentTime;
+            if (this.beamGain) {
+                this.beamGain.gain.cancelScheduledValues(now);
+                this.beamGain.gain.setValueAtTime(Math.max(0.001, this.beamGain.gain.value), now);
+                this.beamGain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+            }
+            const osc1 = this.beamOsc;
+            const osc2 = this.subOsc;
+            setTimeout(() => {
+                try {
+                    if (osc1) osc1.stop();
+                    if (osc2) osc2.stop();
+                } catch (e) {}
+            }, 110);
+        } catch (e) {}
         this.beamOsc = null;
         this.subOsc = null;
     }
 
     playExplosion(size = 1) {
         if (!this.ctx) return;
-        const now = this.ctx.currentTime;
-        const bufferSize = this.ctx.sampleRate * 0.35;
-        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+        try {
+            const now = this.ctx.currentTime;
+            const bufferSize = Math.floor(this.ctx.sampleRate * 0.3);
+            const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
 
-        const noise = this.ctx.createBufferSource();
-        noise.buffer = buffer;
+            const noise = this.ctx.createBufferSource();
+            noise.buffer = buffer;
 
-        const filter = this.ctx.createBiquadFilter();
-        filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(900 * size, now);
-        filter.frequency.exponentialRampToValueAtTime(90, now + 0.32);
+            const filter = this.ctx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(900 * size, now);
+            filter.frequency.exponentialRampToValueAtTime(90, now + 0.28);
 
-        const gain = this.ctx.createGain();
-        gain.gain.setValueAtTime(0.2 * Math.min(size, 1.5), now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+            const gain = this.ctx.createGain();
+            gain.gain.setValueAtTime(0.18 * Math.min(size, 1.5), now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
 
-        noise.connect(filter);
-        filter.connect(gain);
-        gain.connect(this.ctx.destination);
-        noise.start();
+            noise.connect(filter);
+            filter.connect(gain);
+            gain.connect(this.ctx.destination);
+            noise.start();
+        } catch (e) {}
     }
 
     playDoomShot() {
         if (!this.ctx) return;
-        const now = this.ctx.currentTime;
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(420, now);
-        osc.frequency.exponentialRampToValueAtTime(95, now + 0.24);
-        gain.gain.setValueAtTime(0.16, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start();
-        osc.stop(now + 0.26);
+        try {
+            const now = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(420, now);
+            osc.frequency.exponentialRampToValueAtTime(95, now + 0.22);
+            gain.gain.setValueAtTime(0.14, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start();
+            osc.stop(now + 0.25);
+        } catch (e) {}
     }
 
     playOverheat() {
-        if (!th
+        if (!this.ctx) return;
+        try {
+            const now = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(340, now);
+            osc.frequency.linearRampToValueAtTime(110, now + 0.35);
+            gain.gain.setValueAtTime(0.14, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start();
+            osc.stop(now + 0.38);
+        } catch (e) {}
